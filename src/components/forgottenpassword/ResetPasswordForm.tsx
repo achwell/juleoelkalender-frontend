@@ -3,6 +3,7 @@ import InputEmail from "@/components/form/InputEmail";
 import InputPassword from "@/components/form/InputPassword";
 import InputText from "@/components/form/InputText";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import {
   useChangePasswordMutation,
   useDeletePasswordChangeRequestMutation,
@@ -40,7 +41,7 @@ const ResetPasswordForm: FC<{
     mode: "onChange",
     resolver: zodResolver(requestPasswordConfirmSchema(t)),
   });
-  const { data: passwordChangeRequests, isFetching } = useGetPasswordChangeRequestsQuery();
+  const { data: passwordChangeRequests, isFetching, isError, refetch } = useGetPasswordChangeRequestsQuery();
   const [deletePasswordChangeRequest, { isLoading: isDeleting }] = useDeletePasswordChangeRequestMutation();
   const [changePasswordRequest] = useChangePasswordMutation();
   const changePassword = async (...args: Parameters<typeof changePasswordRequest>) => {
@@ -84,6 +85,10 @@ const ResetPasswordForm: FC<{
       toast.error(t("pages.forgottenpassword.invalidtoken"));
     }
   };
+
+  if (isError) {
+    return <QueryLoadError onRetry={() => void refetch()} />;
+  }
 
   if (!passwordChangeRequest || isFetching) {
     return <FullScreenLoader />;

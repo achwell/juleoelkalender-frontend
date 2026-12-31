@@ -1,3 +1,5 @@
+import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import RequestForm from "@/components/forgottenpassword/RequestForm";
 import ResetPasswordForm from "@/components/forgottenpassword/ResetPasswordForm";
 import H1 from "@/components/layout/H1";
@@ -16,7 +18,8 @@ const ForgottenpasswordPage = () => {
   const email = searchParams.get("email");
   const token = searchParams.get("token");
 
-  const { data } = useGetPasswordChangeRequestsQuery();
+  const hasResetLink = Boolean(email && token);
+  const { data, isLoading, isError, refetch } = useGetPasswordChangeRequestsQuery(undefined, { skip: !hasResetLink });
   const passwordChangeRequest = useMemo(() => {
     if (!email || !token) return undefined;
     const request = data?.find((d) => d.email === email && d.token === token);
@@ -34,8 +37,15 @@ const ForgottenpasswordPage = () => {
           <LanguageSelector />
         </div>
         <H1>{t("pages.forgottenpassword.title")}</H1>
-        {!passwordChangeRequest && <RequestForm callback={callback} />}
-        {passwordChangeRequest && <ResetPasswordForm passwordChangeRequest={passwordChangeRequest} />}
+        {isError ? (
+          <QueryLoadError onRetry={() => void refetch()} />
+        ) : isLoading ? (
+          <FullScreenLoader />
+        ) : passwordChangeRequest ? (
+          <ResetPasswordForm passwordChangeRequest={passwordChangeRequest} />
+        ) : (
+          <RequestForm callback={callback} />
+        )}
       </div>
     </main>
   );

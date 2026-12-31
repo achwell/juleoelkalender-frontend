@@ -1,5 +1,6 @@
 import BeerTable from "@/components/calendar/BeerTable";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import H2 from "@/components/layout/H2";
 import Paragraph from "@/components/layout/Paragraph";
@@ -17,12 +18,17 @@ const CalendarViewPage = () => {
 
   const { currentUser } = useAppSelector((state) => state.authState);
 
-  const { data: allBeers } = useGetBeersWithReviewByCalendarAndUserQuery(
+  const {
+    data: allBeers,
+    isError: isErrorBeers,
+    refetch: refetchBeers,
+    isLoading,
+  } = useGetBeersWithReviewByCalendarAndUserQuery(
     { calendarId: calendarId || "", userId: currentUser?.id || "" },
     { skip: !calendarId || !currentUser },
   );
 
-  const { data: calendar } = useGetCalendarQuery(calendarId ?? "");
+  const { data: calendar, isError: isErrorCalendar, refetch: refetchCalendar } = useGetCalendarQuery(calendarId ?? "");
 
   const beers = useMemo(
     () =>
@@ -37,7 +43,18 @@ const CalendarViewPage = () => {
     [allBeers],
   );
 
-  if (!calendar || !currentUser || !beers) {
+  if (isErrorCalendar || isErrorBeers) {
+    return (
+      <QueryLoadError
+        onRetry={() => {
+          if (isErrorCalendar) void refetchCalendar();
+          if (isErrorBeers) void refetchBeers();
+        }}
+      />
+    );
+  }
+
+  if (!calendar || !currentUser || isLoading) {
     return <FullScreenLoader />;
   }
 

@@ -1,4 +1,5 @@
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import MyBeersTable from "@/components/tables/MyBeersTable";
 import UserForm from "@/components/UserForm";
 import { useGetUserQuery } from "@/redux/api/userApi";
@@ -16,7 +17,7 @@ const EditUserPage = () => {
 
   const { currentUser } = useAppSelector((state) => state.authState);
   const { currentCalendarToken } = useAppSelector((state) => state.calendarTokenState);
-  const { data, isFetching, refetch } = useGetUserQuery(id ? (id === "new" ? "" : id) : "", {
+  const { data, isFetching, refetch, isError } = useGetUserQuery(id ? (id === "new" ? "" : id) : "", {
     skip: id === "new" || !id,
   });
 
@@ -54,6 +55,10 @@ const EditUserPage = () => {
     await refetch();
     navigate("/admin/users");
   };
+
+  if (isError) {
+    return <QueryLoadError onRetry={() => void refetch()} />;
+  }
 
   if (!user || isFetching) {
     return <FullScreenLoader />;

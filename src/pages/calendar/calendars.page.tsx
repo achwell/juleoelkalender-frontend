@@ -1,6 +1,7 @@
 import CalendarAdmin from "@/components/CalendarAdmin";
 import ConditionalBlock from "@/components/ConditionalBlock";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import H2 from "@/components/layout/H2";
 import Paragraph from "@/components/layout/Paragraph";
@@ -13,7 +14,7 @@ import { useTranslation } from "react-i18next";
 const CalendarsPage = () => {
   const { t } = useTranslation();
   const { currentUser } = useAppSelector((state) => state.authState);
-  const { data: beers } = useGetBeersWithCalendarQuery();
+  const { data: beers, isError, refetch } = useGetBeersWithCalendarQuery();
   const mybeers = beers ? beers.filter((beer) => !!beer.calendar) : [];
 
   if (!currentUser) {
@@ -26,7 +27,8 @@ const CalendarsPage = () => {
       <ConditionalBlock show={hasAuthority(currentUser, "calendar:create")}>
         <CalendarAdmin />
       </ConditionalBlock>
-      <ConditionalBlock show={mybeers.length > 0}>
+      {isError && <QueryLoadError onRetry={() => void refetch()} />}
+      <ConditionalBlock show={!isError && mybeers.length > 0}>
         <H2>{t("pages.calendar.subheader")}</H2>
         <Paragraph>{t("pages.calendar.paragraph1")}</Paragraph>
         <MyCalendarsTable />

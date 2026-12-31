@@ -1,5 +1,6 @@
 import ActionKnapper from "@/components/ActionKnapper";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import AddEditCalendarTokenModal from "@/components/modals/AddEditCalendarTokenModal";
 import RemoveCalendarTokenModal from "@/components/modals/RemoveCalendarTokenModal";
@@ -29,10 +30,15 @@ const initialState = { id: uuidv4(), token: "", name: "", active: true };
 const TokensPage = () => {
   const { t } = useTranslation();
   const { currentUser } = useAppSelector((state) => state.authState);
-  const { data: calendarTokens, isFetching: isFetchingTokens, refetch } = useGetCalendarTokensQuery();
+  const { data: calendarTokens, isFetching: isFetchingTokens, refetch, isError } = useGetCalendarTokensQuery();
 
-  const { data: users, isFetching: isFetchingUsers } = useGetUsersQuery();
-  const { data: calendars, isFetching: isFetchingCalendars } = useGetCalendarsQuery();
+  const { data: users, isFetching: isFetchingUsers, isError: isErrorUsers, refetch: refetchUsers } = useGetUsersQuery();
+  const {
+    data: calendars,
+    isFetching: isFetchingCalendars,
+    isError: isErrorCalendars,
+    refetch: refetchCalendars,
+  } = useGetCalendarsQuery();
 
   const [addCalendarTokenRequest, { isLoading: isAdding }] = useAddCalendarTokenMutation();
   const addCalendarToken = async (...args: Parameters<typeof addCalendarTokenRequest>) => {
@@ -187,6 +193,18 @@ const TokensPage = () => {
       enableSorting: false,
     }),
   ];
+
+  if (isError || isErrorUsers || isErrorCalendars) {
+    return (
+      <QueryLoadError
+        onRetry={() => {
+          if (isError) void refetch();
+          if (isErrorUsers) void refetchUsers();
+          if (isErrorCalendars) void refetchCalendars();
+        }}
+      />
+    );
+  }
 
   if (!calendarTokens || isFetchingTokens || isFetchingUsers || isFetchingCalendars || !currentUser) {
     return <FullScreenLoader />;

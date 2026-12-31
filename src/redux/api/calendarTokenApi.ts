@@ -31,8 +31,8 @@ export const calendarTokenApi = baseApi.injectEndpoints({
       invalidatesTags: ["CalendarToken"],
     }),
     updateCalendarToken: builder.mutation<CalendarToken, Pick<CalendarToken, "id"> & Partial<CalendarToken>>({
-      query: (body) => ({
-        url: `/api/v1/admin/calendartoken/${body.id}`,
+      query: ({ id, ...body }) => ({
+        url: `/api/v1/admin/calendartoken/${id}`,
         credentials: "include",
         method: "PUT",
         body,

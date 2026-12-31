@@ -4,7 +4,7 @@ import InputSelect from "@/components/form/InputSelect";
 import ModalDialog from "@/components/ModalDialog";
 import beerCalendarSchema from "@/schema/beerCalendarSchema";
 import { ButtonType } from "@/types/ButtonProps";
-import { Beer, BeerCalendar, Calendar } from "@/types/generated";
+import { Beer, Calendar, CreateBeerCalendarRequest } from "@/types/generated";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -19,7 +19,7 @@ interface Props {
   isAddingBeerCalendar: boolean;
   show: boolean;
   hide: () => void;
-  callback: (beerCalendar: BeerCalendar) => void;
+  callback: (beerCalendar: CreateBeerCalendarRequest) => void;
 }
 
 const AddBeerModal = ({
@@ -44,17 +44,14 @@ const AddBeerModal = ({
         });
         return z.NEVER;
       }
-      return beer;
+      return beer.id;
     }),
   });
   type BeerCalendarFormInput = z.input<typeof schema>;
   type BeerCalendarFormOutput = z.output<typeof schema>;
 
   const defaultValues: BeerCalendarFormInput = {
-    id: "N/A",
-    calendar,
     day: initialDay,
-    beer: beers[0],
     beerId: beers[0]?.id ?? "",
   };
 
@@ -68,19 +65,17 @@ const AddBeerModal = ({
   useEffect(() => {
     if (!!calendar && !!beers && beers.length > 0) {
       reset({
-        id: undefined,
-        calendar,
         day: initialDay,
-        beer: beers[0],
         beerId: beers[0]?.id ?? "",
       });
     }
   }, [beers, calendar, initialDay, reset]);
 
   const addBeer = (data: BeerCalendarFormOutput) => {
-    const { beerId, ...beerCalendar } = data;
-    callback({ ...beerCalendar, beer: beerId, id: "" });
-    reset();
+    if (calendar.id) {
+      callback({ calendarId: calendar.id, beerId: data.beerId, day: data.day });
+      reset();
+    }
   };
 
   const cancel = () => {

@@ -1,5 +1,6 @@
 import ActionKnapper from "@/components/ActionKnapper";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import ModalDialog from "@/components/ModalDialog";
 import UsersTable from "@/components/tables/usersTable/UsersTable";
@@ -17,7 +18,7 @@ const UsersPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAppSelector((state) => state.authState);
-  const { data: users, refetch } = useGetUsersQuery();
+  const { data: users, refetch, isError } = useGetUsersQuery();
   const [deleteUserRequest, { isLoading: isDeleting }] = useDeleteUserMutation();
   const deleteUser = async (...args: Parameters<typeof deleteUserRequest>) => {
     const result = await deleteUserRequest(...args);
@@ -62,6 +63,10 @@ const UsersPage = () => {
     setSelectedUser(undefined);
     setShowDelete(false);
   };
+
+  if (isError) {
+    return <QueryLoadError onRetry={() => void refetch()} />;
+  }
 
   if (!currentUser || !users) {
     return <FullScreenLoader />;

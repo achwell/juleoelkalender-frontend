@@ -29,6 +29,7 @@
     "/api/v1/user/{id}": {
       "get": {
         "tags": ["user-controller"],
+        "summary": "Hent en bruker basert på id",
         "operationId": "getUserById",
         "parameters": [
           {
@@ -42,8 +43,8 @@
           }
         ],
         "responses": {
-          "default": {
-            "description": "Hent en bruker basert på id",
+          "200": {
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -56,6 +57,7 @@
       },
       "put": {
         "tags": ["user-controller"],
+        "summary": "Oppdater bruker",
         "operationId": "updateUser",
         "parameters": [
           {
@@ -72,15 +74,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/User"
+                "$ref": "#/components/schemas/UpdateUserRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
-          "default": {
-            "description": "Oppdater bruker",
+          "200": {
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -93,6 +95,7 @@
       },
       "delete": {
         "tags": ["user-controller"],
+        "summary": "Slett bruker",
         "operationId": "deleteUser",
         "parameters": [
           {
@@ -106,15 +109,8 @@
           }
         ],
         "responses": {
-          "default": {
-            "description": "Slett bruker",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -165,7 +161,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Review"
+                "$ref": "#/components/schemas/UpdateReviewRequest"
               }
             }
           },
@@ -199,15 +195,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -258,7 +247,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PasswordChangeRequest"
+                "$ref": "#/components/schemas/UpdatePasswordChangeRequest"
               }
             }
           },
@@ -292,15 +281,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -387,7 +369,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Calendar"
+                "$ref": "#/components/schemas/UpdateCalendarRequest"
               }
             }
           },
@@ -421,15 +403,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -480,7 +455,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BeerStyle"
+                "$ref": "#/components/schemas/UpdateBeerStyleRequest"
               }
             }
           },
@@ -514,15 +489,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -573,7 +541,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BeerCalendar"
+                "$ref": "#/components/schemas/UpdateBeerCalendarRequest"
               }
             }
           },
@@ -581,7 +549,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "Plasseringen er oppdatert.",
             "content": {
               "application/json": {
                 "schema": {
@@ -589,6 +557,15 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Ugyldig plasseringsforespørsel."
+          },
+          "404": {
+            "description": "Fant ikke plasseringen."
+          },
+          "409": {
+            "description": "Kalenderluka er allerede opptatt."
           }
         }
       },
@@ -607,15 +584,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -666,7 +636,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Beer"
+                "$ref": "#/components/schemas/UpdateBeerRequest"
               }
             }
           },
@@ -700,15 +670,11 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
+          "204": {
+            "description": "Ølet er slettet."
+          },
+          "409": {
+            "description": "Ølet er plassert i en kalender."
           }
         }
       }
@@ -759,7 +725,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CalendarToken"
+                "$ref": "#/components/schemas/UpdateCalendarTokenRequest"
               }
             }
           },
@@ -793,15 +759,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -843,10 +802,11 @@
     "/api/v1/user": {
       "get": {
         "tags": ["user-controller"],
+        "summary": "Hent alle brukere",
         "operationId": "getUsers",
         "responses": {
-          "default": {
-            "description": "Hent alle brukere",
+          "200": {
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -863,6 +823,7 @@
       },
       "post": {
         "tags": ["user-controller"],
+        "summary": "Opprett bruker",
         "operationId": "createUser",
         "requestBody": {
           "content": {
@@ -875,8 +836,8 @@
           "required": true
         },
         "responses": {
-          "default": {
-            "description": "Opprett bruker",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -923,8 +884,8 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -964,15 +925,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PasswordChangeRequest"
+                "$ref": "#/components/schemas/CreatePasswordChangeRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -1009,8 +970,8 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK"
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -1023,15 +984,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Device"
+                "$ref": "#/components/schemas/CreateDeviceRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK"
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -1071,8 +1032,8 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -1119,8 +1080,8 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -1160,15 +1121,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BeerCalendar"
+                "$ref": "#/components/schemas/CreateBeerCalendarRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Ølet er plassert.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1176,6 +1137,12 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Ugyldig plasseringsforespørsel."
+          },
+          "409": {
+            "description": "Kalenderluka er allerede opptatt."
           }
         }
       }
@@ -1200,7 +1167,9 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "maximum": 24,
+              "minimum": 1
             }
           },
           {
@@ -1213,8 +1182,17 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK"
+          "204": {
+            "description": "Ølet er flyttet."
+          },
+          "400": {
+            "description": "Ugyldig dag eller retning."
+          },
+          "404": {
+            "description": "Fant ingen plassering på dagen."
+          },
+          "409": {
+            "description": "Kalenderluka er allerede opptatt."
           }
         }
       }
@@ -1247,15 +1225,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Beer"
+                "$ref": "#/components/schemas/CreateBeerRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -1282,8 +1260,8 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -1435,8 +1413,8 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -1479,6 +1457,7 @@
     "/api/v1/user/export/{locale}": {
       "get": {
         "tags": ["user-controller"],
+        "summary": "Eksporter alle brukere til Excel",
         "operationId": "getAllUsersExport",
         "parameters": [
           {
@@ -1491,8 +1470,8 @@
           }
         ],
         "responses": {
-          "default": {
-            "description": "Eksporter alle brukere til Excel",
+          "200": {
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -1508,6 +1487,7 @@
     "/api/v1/user/email/{email}": {
       "get": {
         "tags": ["user-controller"],
+        "summary": "Hent alle brukere basert på e-post",
         "operationId": "getUserByEmail",
         "parameters": [
           {
@@ -1520,8 +1500,8 @@
           }
         ],
         "responses": {
-          "default": {
-            "description": "Hent alle brukere basert på e-post",
+          "200": {
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -1967,6 +1947,82 @@
   },
   "components": {
     "schemas": {
+      "CalendarTokenInput": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": ["token"]
+      },
+      "RoleInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/RoleName"
+          }
+        },
+        "required": ["name"]
+      },
+      "RoleName": {
+        "type": "string",
+        "description": "Navn på en brukerrolle.",
+        "enum": ["ROLE_USER", "ROLE_ADMIN", "ROLE_MASTER"]
+      },
+      "UpdateUserRequest": {
+        "type": "object",
+        "description": "Redigerbare brukeropplysninger. Rolle, låsestatus og kalendertilgang krever administrativ tillatelse.",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "middleName": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "lastName": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "area": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "writeOnly": true
+          },
+          "role": {
+            "$ref": "#/components/schemas/RoleInput"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "calendarToken": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarTokenInput"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": ["email", "firstName", "lastName"]
+      },
       "Authority": {
         "type": "object",
         "description": "En tillatelse som kan tilordnes en rolle.",
@@ -1990,40 +2046,53 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "style": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "description": {
             "type": "string",
-            "description": "Beskrivelse av ølet."
+            "description": "Beskrivelse av ølet.",
+            "maxLength": 255,
+            "minLength": 0
           },
           "abv": {
             "type": "number",
             "format": "double",
             "description": "Alkoholinnhold i volumprosent.",
-            "example": 5.5
+            "example": 5.5,
+            "minimum": 0
           },
           "ibu": {
             "type": "number",
             "format": "double",
             "description": "Ølets bitterhet målt i IBU.",
-            "example": 30
+            "example": 30,
+            "minimum": 0
           },
           "ebc": {
             "type": "number",
             "format": "double",
             "description": "Ølets farge målt i EBC.",
-            "example": 20
+            "example": 20,
+            "minimum": 0
           },
           "recipe": {
             "type": "string",
-            "description": "Oppskrift på ølet."
+            "description": "Oppskrift på ølet.",
+            "maxLength": 255,
+            "minLength": 0
           },
           "untapped": {
             "type": "string",
-            "description": "Referanse til ølet på Untappd."
+            "description": "Referanse til ølet på Untappd.",
+            "maxLength": 255,
+            "minLength": 0
           },
           "brewedDate": {
             "type": "string",
@@ -2054,7 +2123,9 @@
             "type": "integer",
             "format": "int32",
             "description": "Ønsket kalenderdag fra 1 til 24.",
-            "example": 24
+            "example": 24,
+            "maximum": 24,
+            "minimum": 1
           }
         },
         "required": [
@@ -2081,16 +2152,20 @@
             "format": "uuid"
           },
           "token": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "active": {
             "type": "boolean"
           }
         },
-        "required": ["active", "name", "token"]
+        "required": ["active", "id", "name", "token"]
       },
       "ReviewWithoutChildren": {
         "type": "object",
@@ -2132,7 +2207,17 @@
             "type": "string",
             "format": "date-time"
           }
-        }
+        },
+        "required": [
+          "createdAt",
+          "id",
+          "ratingFeel",
+          "ratingLabel",
+          "ratingLooks",
+          "ratingOverall",
+          "ratingSmell",
+          "ratingTaste"
+        ]
       },
       "Role": {
         "type": "object",
@@ -2157,12 +2242,7 @@
             "type": "string"
           }
         },
-        "required": ["authorities", "name"]
-      },
-      "RoleName": {
-        "type": "string",
-        "description": "Navn på en brukerrolle.",
-        "enum": ["ROLE_USER", "ROLE_ADMIN", "ROLE_MASTER"]
+        "required": ["authorities", "authority", "id", "name"]
       },
       "User": {
         "type": "object",
@@ -2174,22 +2254,32 @@
             "description": "Identifikator for brukeren."
           },
           "firstName": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "middleName": {
             "type": "string",
-            "description": "Brukerens mellomnavn."
+            "description": "Brukerens mellomnavn.",
+            "maxLength": 255,
+            "minLength": 0
           },
           "lastName": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "email": {
             "type": "string",
-            "format": "email"
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
           },
           "area": {
             "type": "string",
-            "description": "Brukerens område."
+            "description": "Brukerens område.",
+            "maxLength": 255,
+            "minLength": 0
           },
           "role": {
             "$ref": "#/components/schemas/Role"
@@ -2244,13 +2334,13 @@
           "password": {
             "type": "string"
           },
-          "accountNonLocked": {
-            "type": "boolean"
-          },
           "accountNonExpired": {
             "type": "boolean"
           },
           "credentialsNonExpired": {
+            "type": "boolean"
+          },
+          "accountNonLocked": {
             "type": "boolean"
           },
           "enabled": {
@@ -2266,6 +2356,7 @@
           "imageSilhouette",
           "lastName",
           "locked",
+          "password",
           "role"
         ]
       },
@@ -2341,7 +2432,66 @@
           "imageSilhouette": {
             "type": "boolean"
           }
-        }
+        },
+        "required": [
+          "calendarToken",
+          "createdDate",
+          "email",
+          "firstName",
+          "imageSilhouette",
+          "lastName",
+          "locked",
+          "password",
+          "role"
+        ]
+      },
+      "UpdateReviewRequest": {
+        "type": "object",
+        "description": "Poeng og kommentar for en anmeldelse.",
+        "properties": {
+          "ratingLabel": {
+            "type": "number",
+            "format": "double",
+            "maximum": 5,
+            "minimum": 0
+          },
+          "ratingLooks": {
+            "type": "number",
+            "format": "double",
+            "maximum": 3,
+            "minimum": 0
+          },
+          "ratingSmell": {
+            "type": "number",
+            "format": "double",
+            "maximum": 12,
+            "minimum": 0
+          },
+          "ratingTaste": {
+            "type": "number",
+            "format": "double",
+            "maximum": 20,
+            "minimum": 0
+          },
+          "ratingFeel": {
+            "type": "number",
+            "format": "double",
+            "maximum": 5,
+            "minimum": 0
+          },
+          "ratingOverall": {
+            "type": "number",
+            "format": "double",
+            "maximum": 10,
+            "minimum": 0
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": ["ratingFeel", "ratingLabel", "ratingLooks", "ratingOverall", "ratingSmell", "ratingTaste"]
       },
       "BeerCalendar": {
         "type": "object",
@@ -2355,7 +2505,9 @@
             "type": "integer",
             "format": "int32",
             "description": "Kalenderdagen ølet er plassert på.",
-            "example": 24
+            "example": 24,
+            "maximum": 24,
+            "minimum": 1
           },
           "beer": {
             "$ref": "#/components/schemas/Beer"
@@ -2376,13 +2528,16 @@
             "description": "Identifikator for kalenderen."
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "year": {
             "type": "integer",
             "format": "int32",
             "description": "Året kalenderen gjelder for.",
-            "example": 2026
+            "example": 2026,
+            "exclusiveMinimum": 0
           },
           "published": {
             "type": "boolean"
@@ -2414,31 +2569,45 @@
           },
           "ratingLabel": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "maximum": 5,
+            "minimum": 0
           },
           "ratingLooks": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "maximum": 3,
+            "minimum": 0
           },
           "ratingSmell": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "maximum": 12,
+            "minimum": 0
           },
           "ratingTaste": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "maximum": 20,
+            "minimum": 0
           },
           "ratingFeel": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "maximum": 5,
+            "minimum": 0
           },
           "ratingOverall": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "maximum": 10,
+            "minimum": 0
           },
           "comment": {
             "type": "string",
-            "description": "Fritekst om ølet."
+            "description": "Fritekst om ølet.",
+            "maxLength": 255,
+            "minLength": 0
           },
           "createdAt": {
             "type": "string",
@@ -2467,6 +2636,24 @@
           "user"
         ]
       },
+      "UpdatePasswordChangeRequest": {
+        "type": "object",
+        "description": "Felt som kan endres på en passordbytteforespørsel.",
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": ["email", "token"]
+      },
       "PasswordChangeRequest": {
         "type": "object",
         "description": "En forespørsel om å endre passord.",
@@ -2476,10 +2663,15 @@
             "format": "uuid"
           },
           "token": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
           },
           "created": {
             "type": "string",
@@ -2487,6 +2679,41 @@
           }
         },
         "required": ["created", "email", "id", "token"]
+      },
+      "UpdateCalendarRequest": {
+        "type": "object",
+        "description": "Felt som kan endres på en kalender.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32",
+            "exclusiveMinimum": 0
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          }
+        },
+        "required": ["archived", "name", "published", "year"]
+      },
+      "UpdateBeerStyleRequest": {
+        "type": "object",
+        "description": "Felt som kan endres på en ølstil.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": ["name"]
       },
       "BeerStyle": {
         "type": "object",
@@ -2500,48 +2727,185 @@
           "name": {
             "type": "string",
             "description": "Navn på ølstilen.",
-            "example": "Stout"
+            "example": "Stout",
+            "maxLength": 255,
+            "minLength": 0
           }
         },
         "required": ["name"]
       },
-      "Device": {
+      "UpdateBeerCalendarRequest": {
         "type": "object",
-        "description": "En registrert enhet og tilhørende bruker.",
+        "description": "Ølet, kalenderen og dagen for plasseringen.",
         "properties": {
-          "id": {
+          "calendarId": {
             "type": "string",
             "format": "uuid"
           },
+          "beerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "day": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 24,
+            "minimum": 1
+          }
+        },
+        "required": ["beerId", "calendarId", "day"]
+      },
+      "UpdateBeerRequest": {
+        "type": "object",
+        "description": "Felt som kan endres på et øl.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Beskrivelse av ølet.",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "abv": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0
+          },
+          "ibu": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0
+          },
+          "ebc": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0
+          },
+          "recipe": {
+            "type": "string",
+            "description": "Oppskrift på ølet.",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "untapped": {
+            "type": "string",
+            "description": "Referanse til ølet på Untappd.",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "brewedDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "bottleDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "desiredDate": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Ønsket kalenderdag.",
+            "maximum": 24,
+            "minimum": 1
+          }
+        },
+        "required": ["abv", "archived", "bottleDate", "brewedDate", "ebc", "ibu", "name", "style"]
+      },
+      "UpdateCalendarTokenRequest": {
+        "type": "object",
+        "description": "Felt som kan endres på et kalendertoken.",
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": ["active", "name", "token"]
+      },
+      "CreatePasswordChangeRequest": {
+        "type": "object",
+        "description": "Opplysninger for å be om passordbytte.",
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": ["email", "token"]
+      },
+      "CreateDeviceRequest": {
+        "type": "object",
+        "description": "Opplysninger for å registrere en enhet.",
+        "properties": {
           "mobileVendor": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "mobileModel": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "isMobile": {
+            "type": "boolean"
           },
           "osName": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "osVersion": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "browserName": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "browserVersion": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "user": {
             "$ref": "#/components/schemas/UserWithoutChildren"
-          },
-          "mobile": {
-            "type": "boolean"
           }
         },
         "required": [
           "browserName",
           "browserVersion",
-          "id",
+          "isMobile",
           "mobileModel",
           "mobileVendor",
           "osName",
@@ -2549,41 +2913,167 @@
           "user"
         ]
       },
+      "CreateBeerCalendarRequest": {
+        "type": "object",
+        "description": "Plasser et øl på en dag i en kalender.",
+        "properties": {
+          "calendarId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID for kalenderen."
+          },
+          "beerId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID for ølet som skal plasseres."
+          },
+          "day": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Luka i kalenderen.",
+            "example": 18,
+            "maximum": 24,
+            "minimum": 1
+          }
+        },
+        "required": ["beerId", "calendarId", "day"]
+      },
       "Direction": {
         "type": "string",
         "description": "Retningen en kalenderplassering skal flyttes.",
         "enum": ["UP", "DOWN"]
+      },
+      "CreateBeerRequest": {
+        "type": "object",
+        "description": "Opplysninger for å opprette et øl.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Beskrivelse av ølet.",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "abv": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0
+          },
+          "ibu": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0
+          },
+          "ebc": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0
+          },
+          "recipe": {
+            "type": "string",
+            "description": "Oppskrift på ølet.",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "untapped": {
+            "type": "string",
+            "description": "Referanse til ølet på Untappd.",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "brewedDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "bottleDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "brewer": {
+            "$ref": "#/components/schemas/UserWithoutChildren"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "desiredDate": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Ønsket kalenderdag.",
+            "maximum": 24,
+            "minimum": 1
+          }
+        },
+        "required": [
+          "abv",
+          "archived",
+          "bottleDate",
+          "brewedDate",
+          "brewer",
+          "createdDate",
+          "ebc",
+          "ibu",
+          "name",
+          "style"
+        ]
       },
       "RegisterRequest": {
         "type": "object",
         "description": "Informasjon som brukes til å registrere en bruker.",
         "properties": {
           "calendarToken": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "firstName": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "middleName": {
             "type": "string",
-            "description": "Brukerens mellomnavn."
+            "description": "Brukerens mellomnavn.",
+            "maxLength": 255,
+            "minLength": 0
           },
           "lastName": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           },
           "email": {
             "type": "string",
+            "format": "email",
             "description": "Brukerens e-postadresse.",
-            "example": "bruker@example.com"
+            "example": "bruker@example.com",
+            "maxLength": 255,
+            "minLength": 0
           },
           "password": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "area": {
             "type": "string",
-            "description": "Brukerens område."
+            "description": "Brukerens område.",
+            "maxLength": 255,
+            "minLength": 0
           }
-        }
+        },
+        "required": ["calendarToken", "email", "firstName", "lastName", "password"]
       },
       "AuthenticationResponse": {
         "type": "object",
@@ -2608,10 +3098,14 @@
         "description": "Autentiserings- og brukeropplysninger fra Google.",
         "properties": {
           "credential": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
           },
           "familyName": {
             "type": "string"
@@ -2623,14 +3117,16 @@
             "type": "string",
             "description": "Adresse til brukerens profilbilde."
           }
-        }
+        },
+        "required": ["credential", "email", "familyName", "givenName"]
       },
       "FacebookAuthenticationRequest": {
         "type": "object",
         "description": "Brukeropplysninger fra Facebook.",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "firstName": {
             "type": "string"
@@ -2643,13 +3139,17 @@
             "type": "string"
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
           },
           "picture": {
             "$ref": "#/components/schemas/FacebookPicture",
             "description": "Brukerens profilbilde."
           }
-        }
+        },
+        "required": ["email", "firstName", "id", "lastName"]
       },
       "FacebookPicture": {
         "type": "object",
@@ -2676,20 +3176,29 @@
             "type": "integer",
             "format": "int32"
           },
-          "silhouette": {
+          "isSilhouette": {
             "type": "boolean"
+          },
+          "silhouette": {
+            "type": "boolean",
+            "writeOnly": true
           }
-        }
+        },
+        "required": ["height", "isSilhouette", "url", "width"]
       },
       "AuthenticationRequest": {
         "type": "object",
         "description": "Innloggingsinformasjon med e-postadresse og passord.",
         "properties": {
           "email": {
-            "type": "string"
+            "type": "string",
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
           },
           "password": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": ["email", "password"]
@@ -2699,10 +3208,15 @@
         "description": "Forespørsel om å legge til et kalendertoken for en bruker.",
         "properties": {
           "email": {
-            "type": "string"
+            "type": "string",
+            "format": "email",
+            "maxLength": 255,
+            "minLength": 0
           },
           "token": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 0
           }
         },
         "required": ["email", "token"]
@@ -2718,14 +3232,17 @@
       "UserDetails": {
         "type": "object",
         "properties": {
-          "accountNonLocked": {
-            "type": "boolean"
-          },
           "accountNonExpired": {
             "type": "boolean"
           },
           "credentialsNonExpired": {
             "type": "boolean"
+          },
+          "password": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
           },
           "authorities": {
             "type": "array",
@@ -2733,11 +3250,8 @@
               "$ref": "#/components/schemas/GrantedAuthority"
             }
           },
-          "username": {
-            "type": "string"
-          },
-          "password": {
-            "type": "string"
+          "accountNonLocked": {
+            "type": "boolean"
           },
           "enabled": {
             "type": "boolean"
@@ -2803,8 +3317,11 @@
           "calendar",
           "createdAt",
           "id",
+          "ratingFeel",
+          "ratingLabel",
           "ratingLooks",
           "ratingOverall",
+          "ratingSmell",
           "ratingTaste",
           "total",
           "user"
@@ -2829,6 +3346,55 @@
           }
         },
         "required": ["average", "calendar", "reviews"]
+      },
+      "Device": {
+        "type": "object",
+        "description": "En registrert enhet og tilhørende bruker.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mobileVendor": {
+            "type": "string"
+          },
+          "mobileModel": {
+            "type": "string"
+          },
+          "isMobile": {
+            "type": "boolean"
+          },
+          "osName": {
+            "type": "string"
+          },
+          "osVersion": {
+            "type": "string"
+          },
+          "browserName": {
+            "type": "string"
+          },
+          "browserVersion": {
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserWithoutChildren"
+          },
+          "mobile": {
+            "type": "boolean",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "browserName",
+          "browserVersion",
+          "id",
+          "isMobile",
+          "mobileModel",
+          "mobileVendor",
+          "osName",
+          "osVersion",
+          "user"
+        ]
       },
       "DashboardData": {
         "type": "object",

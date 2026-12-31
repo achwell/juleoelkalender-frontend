@@ -1,5 +1,6 @@
 import ActionKnapper from "@/components/ActionKnapper";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import Table from "@/components/table/Table";
 import { useDownloadAllBeersExcelMutation, useGetAllBeersWithCalendarQuery } from "@/redux/api/beerApi";
@@ -15,7 +16,7 @@ const AllBeersPage = () => {
   const { i18n, t } = useTranslation();
   const navigate = useNavigate();
 
-  const { data: beers } = useGetAllBeersWithCalendarQuery();
+  const { data: beers, isError, refetch } = useGetAllBeersWithCalendarQuery();
 
   const [downloadReport] = useDownloadAllBeersExcelMutation();
 
@@ -70,6 +71,10 @@ const AllBeersPage = () => {
       filterFn: "fuzzy",
     }),
   ];
+
+  if (isError) {
+    return <QueryLoadError onRetry={() => void refetch()} />;
+  }
 
   if (!beers) {
     return <FullScreenLoader />;

@@ -1,4 +1,5 @@
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import Paragraph from "@/components/layout/Paragraph";
 import AddBeerModal from "@/components/modals/AddBeerModal";
@@ -12,7 +13,7 @@ import {
 } from "@/redux/api/beerCalendarApi";
 import { useGetCalendarQuery, useGetCalendarsQuery, useGetCalendarWithBeersQuery } from "@/redux/api/calendarApi";
 import ButtonProps, { ButtonType } from "@/types/ButtonProps";
-import { Beer, BeerCalendar, CalendarWithBeer, RoleName } from "@/types/generated";
+import { Beer, CalendarWithBeer, CreateBeerCalendarRequest, RoleName } from "@/types/generated";
 import { findFirstAvailableDay, handleErrorWithStatus } from "@/utils";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -24,9 +25,19 @@ const CalendarDetailsPage = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  const { data: allBeerCalendars, refetch: refetchBeerCalendars } = useGetBeerCalendarsQuery();
+  const {
+    data: allBeerCalendars,
+    refetch: refetchBeerCalendars,
+    isError: isErrorBeerCalendars,
+  } = useGetBeerCalendarsQuery();
   const { refetch: refetchCalendars } = useGetCalendarsQuery();
-  const { data: calendar, isFetching: isFetchingCalendar, refetch: refetchCalendar } = useGetCalendarQuery(id ?? "");
+  const {
+    data: calendar,
+    isFetching: isFetchingCalendar,
+    refetch: refetchCalendar,
+    error: calendarError,
+    isError: isErrorCalendar,
+  } = useGetCalendarQuery(id ?? "");
   const [addBeerCalendarRequest, { isLoading: isAddingBeerCalendar }] = useAddBeerCalendarMutation();
   const addBeerCalendar = async (...args: Parameters<typeof addBeerCalendarRequest>) => {
     const result = await addBeerCalendarRequest(...args);
@@ -62,15 +73,15 @@ const CalendarDetailsPage = () => {
     return result;
   };
 
-  const { data: allBeers, refetch: refetchBeers } = useGetBeersQuery();
+  const { data: allBeers, refetch: refetchBeers, isError: isErrorBeers } = useGetBeersQuery();
 
-  const { data: cwb, refetch: refetchCwb } = useGetCalendarWithBeersQuery(id ?? "");
+  const { data: cwb, refetch: refetchCwb, isError: isErrorCwb } = useGetCalendarWithBeersQuery(id ?? "");
 
   const move = async (data: MoveCalendar) => {
     await moveBeerCalendars(data);
   };
 
-  const addBeer = (beerCalendar: BeerCalendar) => {
+  const addBeer = (beerCalendar: CreateBeerCalendarRequest) => {
     if (!calendar) {
       return;
     }
@@ -100,9 +111,10 @@ const CalendarDetailsPage = () => {
     await refetchCwb();
   };
 
+  const calendarNotFound = calendarError && "status" in calendarError && calendarError.status === 404;
   useEffect(() => {
-    if (!calendar && !isFetchingCalendar) navigate("/404");
-  }, [calendar, isFetchingCalendar, navigate]);
+    if (!id || calendarNotFound) navigate("/404");
+  }, [id, calendarNotFound, navigate]);
 
   const { calendarWithBeers, availableBeers } = useMemo<{
     calendarWithBeers: CalendarWithBeer[];
@@ -203,7 +215,20 @@ const CalendarDetailsPage = () => {
     icon: ButtonType.EDIT,
   });
 
-  if (!id || !calendar || isFetchingCalendar) {
+  if (isErrorCalendar || isErrorCwb || isErrorBeers || isErrorBeerCalendars) {
+    return (
+      <QueryLoadError
+        onRetry={() => {
+          if (isErrorCalendar) void refetchCalendar();
+          if (isErrorCwb) void refetchCwb();
+          if (isErrorBeers) void refetchBeers();
+          if (isErrorBeerCalendars) void refetchBeerCalendars();
+        }}
+      />
+    );
+  }
+
+  if (!id || !calendar || isFetchingCalendar || !cwb || !allBeers || !allBeerCalendars) {
     return <FullScreenLoader />;
   }
 

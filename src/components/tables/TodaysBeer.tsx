@@ -1,4 +1,5 @@
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H2 from "@/components/layout/H2";
 import ViewBeerModal from "@/components/modals/ViewBeerModal";
 import Table from "@/components/table/Table";
@@ -14,7 +15,7 @@ import { useTranslation } from "react-i18next";
 
 const TodaysBeer = () => {
   const { currentUser } = useAppSelector((state) => state.authState);
-  const { data, isFetching } = useGetTodaysBeersQuery();
+  const { data, isFetching, isError, refetch } = useGetTodaysBeersQuery();
   const [open, setOpen] = useState(false);
   const [beer, setBeer] = useState<BeerDetails>();
   const { t } = useTranslation();
@@ -88,6 +89,10 @@ const TodaysBeer = () => {
       enableSorting: false,
     }),
   ];
+
+  if (isError) {
+    return <QueryLoadError onRetry={() => void refetch()} />;
+  }
 
   if (isFetching) {
     return <FullScreenLoader />;
