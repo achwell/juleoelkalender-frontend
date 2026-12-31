@@ -16,6 +16,7 @@ const userSchema = (t: TextFunction, allUsers: User[]) =>
       imageWidth: true,
       imageSilhouette: true,
       role: true,
+      locked: true,
       calendarToken: true,
       middleName: true,
       area: true,
@@ -34,6 +35,7 @@ const userSchema = (t: TextFunction, allUsers: User[]) =>
         }),
       }),
       showPassword: z.boolean(),
+      locked: z.boolean().optional(),
       roleName: z.enum(RoleName, {
         error: t("validation.required", {
           field: t("pages.user.role"),

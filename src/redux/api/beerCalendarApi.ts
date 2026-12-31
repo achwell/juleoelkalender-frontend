@@ -1,4 +1,4 @@
-import { BeerCalendar, Direction } from "@/types/generated";
+import { BeerCalendar, CreateBeerCalendarRequest, Direction, UpdateBeerCalendarRequest } from "@/types/generated";
 import { baseApi } from "@/redux/api/baseApi";
 
 export interface MoveCalendar {
@@ -27,7 +27,7 @@ export const beerCalendarApi = baseApi.injectEndpoints({
       },
       providesTags: ["Beer", "Review", "Calendar", "User"],
     }),
-    addBeerCalendar: builder.mutation<BeerCalendar, Partial<BeerCalendar>>({
+    addBeerCalendar: builder.mutation<BeerCalendar, CreateBeerCalendarRequest>({
       query: (body) => ({
         url: "/api/v1/beercalendar",
         credentials: "include",
@@ -45,7 +45,7 @@ export const beerCalendarApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Beer", "Review", "Calendar", "User"],
     }),
-    updateBeerCalendar: builder.mutation<BeerCalendar, Pick<BeerCalendar, "id"> & Partial<BeerCalendar>>({
+    updateBeerCalendar: builder.mutation<BeerCalendar, Pick<BeerCalendar, "id"> & UpdateBeerCalendarRequest>({
       query: ({ id, ...patch }) => ({
         url: `/api/v1/beercalendar/${id}`,
         credentials: "include",
@@ -55,7 +55,7 @@ export const beerCalendarApi = baseApi.injectEndpoints({
       async onQueryStarted({ id, ...patch }, { dispatch, queryFulfilled }) {
         const patchResult = dispatch(
           beerCalendarApi.util.updateQueryData("getBeerCalendar", id ?? "", (draft) => {
-            Object.assign(draft, patch);
+            draft.day = patch.day;
           }),
         );
         try {

@@ -5,6 +5,7 @@ import { z } from "zod";
 const reviewWithoutChildrenSchema = (t: TextFunction) =>
   zReviewWithoutChildren
     .omit({
+      id: true,
       createdAt: true,
       ratingLabel: true,
       ratingLooks: true,

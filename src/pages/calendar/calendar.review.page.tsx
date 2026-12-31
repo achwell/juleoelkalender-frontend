@@ -1,4 +1,5 @@
 import ReviewForm from "@/components/calendar/ReviewForm";
+import QueryLoadError from "@/components/QueryLoadError";
 import FullScreenLoader from "@/components/FullScreenLoader";
 import H1 from "@/components/layout/H1";
 import H2 from "@/components/layout/H2";
@@ -10,30 +11,21 @@ import {
 import { useGetCalendarQuery } from "@/redux/api/calendarApi";
 import { useGetReviewByCalendarBeerAndReviewerQuery } from "@/redux/api/reviewApi";
 import { useAppSelector } from "@/redux/hooks";
-import { handleErrorWithStatus } from "@/utils";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useParams, useSearchParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 
 const CalendarReviewPage = () => {
   const { t } = useTranslation();
   const { calendarId, beerId } = useParams();
   const [searchParams] = useSearchParams();
   const from = searchParams.get("from");
-  const navigate = useNavigate();
   const { currentUser } = useAppSelector((state) => state.authState);
 
-  const {
-    data: beer,
-    refetch: refetchBeer,
-    isError: isErrorBeer,
-    error: errorBeer,
-  } = useGetBeerQuery(beerId ?? "", { skip: !beerId });
+  const { data: beer, refetch: refetchBeer, isError: isErrorBeer } = useGetBeerQuery(beerId ?? "", { skip: !beerId });
   const {
     data: calendar,
     refetch: refetchCalendar,
     isError: isErrorCalendar,
-    error: errorCalendar,
   } = useGetCalendarQuery(calendarId ?? "", { skip: !calendarId });
   const { refetch: refetchReviews } = useGetBeersWithReviewByCalendarAndUserQuery(
     { calendarId: calendarId ?? "", userId: currentUser?.id ?? "" },
@@ -43,7 +35,6 @@ const CalendarReviewPage = () => {
     data: review,
     refetch: refetchReview,
     isError: isErrorReview,
-    error: errorReview,
   } = useGetReviewByCalendarBeerAndReviewerQuery(
     {
       calendarId: calendarId ?? "",
@@ -54,25 +45,6 @@ const CalendarReviewPage = () => {
   );
   const { refetch: refetchTodaysBeers } = useGetTodaysBeersQuery();
 
-  useEffect(() => {
-    let redirect = false;
-    if (isErrorBeer && errorBeer) {
-      redirect = "status" in errorBeer && (errorBeer.status === 401 || errorBeer.status === 403);
-      handleErrorWithStatus(t, errorBeer);
-    }
-    if (isErrorCalendar && errorCalendar) {
-      redirect = "status" in errorCalendar && (errorCalendar.status === 401 || errorCalendar.status === 403);
-      handleErrorWithStatus(t, errorCalendar);
-    }
-    if (isErrorReview && errorReview) {
-      redirect = "status" in errorReview && (errorReview.status === 401 || errorReview.status === 403);
-      handleErrorWithStatus(t, errorReview);
-    }
-    if (redirect) {
-      navigate("/login");
-    }
-  }, [isErrorBeer, isErrorCalendar, isErrorReview, errorBeer, errorCalendar, errorReview, t, navigate]);
-
   const refresh = async () => {
     refetchBeer();
     refetchCalendar();
@@ -80,6 +52,21 @@ const CalendarReviewPage = () => {
     refetchReviews();
     refetchTodaysBeers();
   };
+
+  const failedBeerLoad = isErrorBeer && !beer;
+  const failedCalendarLoad = isErrorCalendar && !calendar;
+  const failedReviewLoad = isErrorReview && !review;
+  if (failedBeerLoad || failedCalendarLoad || failedReviewLoad) {
+    return (
+      <QueryLoadError
+        onRetry={() => {
+          if (failedBeerLoad) void refetchBeer();
+          if (failedCalendarLoad) void refetchCalendar();
+          if (failedReviewLoad) void refetchReview();
+        }}
+      />
+    );
+  }
 
   if (!calendar || !review || !beer) {
     return <FullScreenLoader />;

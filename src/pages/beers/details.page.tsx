@@ -1,5 +1,6 @@
 import ActionKnapper from "@/components/ActionKnapper";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import ModalDialog from "@/components/ModalDialog";
 import { useDeleteBeerMutation, useGetBeerQuery } from "@/redux/api/beerApi";
@@ -24,10 +25,20 @@ const BeerDetailsPage = () => {
 
   const dispatch = useAppDispatch();
   const { currentUser } = useAppSelector((state) => state.authState);
-  const { data: beer, isFetching } = useGetBeerQuery(Array.isArray(id) ? id[0] : (id as string), {
+  const {
+    data: beer,
+    isFetching,
+    isError: isErrorBeer,
+    refetch: refetchBeer,
+  } = useGetBeerQuery(Array.isArray(id) ? id[0] : (id as string), {
     skip: !(Array.isArray(id) ? id[0] : (id as string)),
   });
-  const { data: beerCalendars, isFetching: isFetchingGetBeerCalendars } = useGetBeerCalendarsQuery();
+  const {
+    data: beerCalendars,
+    isFetching: isFetchingGetBeerCalendars,
+    isError: isErrorBeerCalendars,
+    refetch: refetchBeerCalendars,
+  } = useGetBeerCalendarsQuery();
   const [deleteBeerRequest, { isLoading: isDeleting }] = useDeleteBeerMutation();
   const deleteBeer = async (...args: Parameters<typeof deleteBeerRequest>) => {
     const result = await deleteBeerRequest(...args);
@@ -60,6 +71,17 @@ const BeerDetailsPage = () => {
     }
     deleteBeer(beer.id);
   };
+
+  if (isErrorBeer || isErrorBeerCalendars) {
+    return (
+      <QueryLoadError
+        onRetry={() => {
+          if (isErrorBeer) void refetchBeer();
+          if (isErrorBeerCalendars) void refetchBeerCalendars();
+        }}
+      />
+    );
+  }
 
   if (isFetching || isFetchingGetBeerCalendars || !currentUser || !beer) {
     return <FullScreenLoader />;

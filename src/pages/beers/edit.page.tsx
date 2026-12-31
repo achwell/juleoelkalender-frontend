@@ -1,5 +1,6 @@
 import BeerForm from "@/components/BeerForm";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import { useGetBeerQuery } from "@/redux/api/beerApi";
 import { useGetBeerStylesQuery } from "@/redux/api/beerStyleApi";
@@ -23,7 +24,12 @@ const EditBeerPage = () => {
   const beerId = id === "new" ? undefined : id;
   const { currentUser } = useAppSelector((state) => state.authState);
   const { data: beerStyles } = useGetBeerStylesQuery(undefined);
-  const { data, isFetching } = useGetBeerQuery(beerId ?? "", { skip: !beerId });
+  const {
+    data,
+    isFetching,
+    isError: isErrorBeer,
+    refetch: refetchBeer,
+  } = useGetBeerQuery(beerId ?? "", { skip: !beerId });
 
   useEffect(() => {
     if (beerStyles) {
@@ -62,6 +68,10 @@ const EditBeerPage = () => {
   useEffect(() => {
     if (data && currentUser && !isFetching && !canEdit) navigate(from ?? "/beers");
   }, [data, currentUser, isFetching, canEdit, navigate, from]);
+
+  if (isErrorBeer) {
+    return <QueryLoadError onRetry={() => void refetchBeer()} />;
+  }
 
   if (!currentUser || !beer) {
     return <FullScreenLoader />;

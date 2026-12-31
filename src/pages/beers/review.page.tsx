@@ -1,5 +1,6 @@
 import ActionKnapper from "@/components/ActionKnapper";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import Paragraph from "@/components/layout/Paragraph";
 import ReviewTable from "@/components/reviews/ReviewTable";
@@ -16,9 +17,17 @@ const BeerReviewsPage = () => {
   const from = searchParams.get("from");
   const { id } = useParams();
 
-  const { data: reviews } = useGetReviewDataByBeerIdQuery(id ?? "", {
+  const {
+    data: reviews,
+    isError: isErrorReviews,
+    refetch: refetchReviews,
+  } = useGetReviewDataByBeerIdQuery(id ?? "", {
     skip: !id,
   });
+
+  if (isErrorReviews) {
+    return <QueryLoadError onRetry={() => void refetchReviews()} />;
+  }
 
   if (!reviews) {
     return <FullScreenLoader />;

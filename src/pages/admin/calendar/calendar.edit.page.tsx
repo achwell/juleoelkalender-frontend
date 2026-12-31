@@ -1,5 +1,6 @@
 import CalendarForm from "@/components/CalendarForm";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import { useGetCalendarsQuery } from "@/redux/api/calendarApi";
 import { useAppSelector } from "@/redux/hooks";
@@ -14,7 +15,7 @@ const CalendarEditPage = () => {
   const { id } = useParams();
 
   const { currentCalendarToken } = useAppSelector((state) => state.calendarTokenState);
-  const { data: calendarsData, refetch: refetchCalendars } = useGetCalendarsQuery();
+  const { data: calendarsData, refetch: refetchCalendars, isError: isErrorCalendars } = useGetCalendarsQuery();
 
   const existingCalendars = (calendarsData ?? []).map((c) => ({ id: c.id!, year: c.year, name: c.name }));
   const calendar = useMemo(
@@ -37,6 +38,10 @@ const CalendarEditPage = () => {
     refetchCalendars();
     navigate("/calendar");
   };
+
+  if (isErrorCalendars) {
+    return <QueryLoadError onRetry={() => void refetchCalendars()} />;
+  }
 
   if (!calendar) {
     return <FullScreenLoader />;

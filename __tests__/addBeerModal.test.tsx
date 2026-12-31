@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { Beer, BeerCalendar, Calendar } from "../src/types/generated";
+import type { Beer, Calendar, CreateBeerCalendarRequest } from "../src/types/generated";
 import AddBeerModal from "../src/components/modals/AddBeerModal";
 import { afterEach, expect, it, vi } from "vitest";
 
@@ -28,7 +28,7 @@ const createBeer = (id: string, name: string) =>
 const calendar = { id: "calendar-1", name: "Test", year: 2026 } as Calendar;
 
 it("adds the beer selected in the form instead of the initial beer", async () => {
-  const callback = vi.fn<(beerCalendar: BeerCalendar) => void>();
+  const callback = vi.fn<(beerCalendar: CreateBeerCalendarRequest) => void>();
   const beers = [createBeer("beer-1", "First"), createBeer("beer-2", "Second")];
   render(
     <AddBeerModal
@@ -47,5 +47,5 @@ it("adds the beer selected in the form instead of the initial beer", async () =>
   fireEvent.click(screen.getAllByRole("button", { name: "buttons.save" })[0]);
 
   await waitFor(() => expect(callback).toHaveBeenCalledOnce());
-  expect(callback.mock.calls[0][0].beer).toEqual(beers[1]);
+  expect(callback).toHaveBeenCalledWith({ calendarId: "calendar-1", beerId: "beer-2", day: 1 });
 });

@@ -1,5 +1,6 @@
 import ActionKnapper from "@/components/ActionKnapper";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import QueryLoadError from "@/components/QueryLoadError";
 import H1 from "@/components/layout/H1";
 import AddEditBeerstyleModal from "@/components/modals/AddEditBeerstyleModal";
 import RemoveBeerstyleModal from "@/components/modals/RemoveBeerstyleModal";
@@ -90,7 +91,12 @@ const BeerstylesPage = () => {
 
   const { currentUser } = useAppSelector((state) => state.authState);
 
-  const { data: beerStyles, isFetching: isFetchingBeerStyles, refetch } = useGetBeerStylesQuery(currentUser?.id);
+  const {
+    data: beerStyles,
+    isFetching: isFetchingBeerStyles,
+    refetch,
+    isError,
+  } = useGetBeerStylesQuery(currentUser?.id);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [showAddEditDialog, setShowAddEditDialog] = useState(false);
   const [selectedBeerstyle, setSelectedBeerstyle] = useState<BeerStyle | undefined>(undefined);
@@ -157,6 +163,10 @@ const BeerstylesPage = () => {
       enableSorting: false,
     }),
   ];
+
+  if (isError) {
+    return <QueryLoadError onRetry={() => void refetch()} />;
+  }
 
   if (!beerStyles || isFetchingBeerStyles || !currentUser) {
     return <FullScreenLoader />;
